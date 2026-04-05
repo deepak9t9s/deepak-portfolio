@@ -1,0 +1,18 @@
+/* App-level overrides */
+
+/* Smooth page entrance */
+#root {
+  animation: fadeIn 0.4s ease both;
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Ensure sections stack properly */
+main > section {
+  position: relative;
+  z-index: 1;
+}

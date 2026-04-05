@@ -1,0 +1,283 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px var(--gutter) 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background grid */
+.gridBg {
+  position: absolute;
+  inset: -60px;
+  background-image:
+    linear-gradient(rgba(110, 242, 196, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110, 242, 196, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 80% at 20% 50%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 20% 50%, black 30%, transparent 75%);
+  transition: transform 0.15s ease;
+}
+
+/* Glows */
+.glowA {
+  position: absolute;
+  width: clamp(300px, 50vw, 700px);
+  height: clamp(300px, 50vw, 700px);
+  background: radial-gradient(circle, rgba(110, 242, 196, 0.07) 0%, transparent 65%);
+  top: -150px; left: -150px;
+  pointer-events: none;
+}
+.glowB {
+  position: absolute;
+  width: clamp(200px, 35vw, 450px);
+  height: clamp(200px, 35vw, 450px);
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.06) 0%, transparent 65%);
+  bottom: 0; right: 8%;
+  pointer-events: none;
+}
+
+/* Decorative rings */
+.ring1 {
+  position: absolute;
+  width: 420px; height: 420px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  right: 10%;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.4;
+  animation: float 6s ease-in-out infinite;
+}
+.ring2 {
+  position: absolute;
+  width: 280px; height: 280px;
+  border: 1px solid rgba(110, 242, 196, 0.15);
+  border-radius: 50%;
+  right: calc(10% + 70px);
+  top: 50%;
+  transform: translateY(-50%);
+  animation: float 6s ease-in-out infinite 1s;
+}
+
+/* Content */
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 28px;
+  animation: fadeUp 0.8s ease both 0.1s;
+}
+.badgeDot {
+  width: 7px; height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(110, 242, 196, 0.2);
+  animation: pulse 2s ease infinite;
+}
+
+/* Name */
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(58px, 11vw, 115px);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -4px;
+  margin-bottom: 12px;
+  animation: fadeUp 0.9s ease both 0.25s;
+}
+.nameMain {
+  display: block;
+  color: var(--white);
+}
+.nameOutlined {
+  display: block;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.6);
+  color: transparent;
+  transition: -webkit-text-stroke-color 0.3s;
+}
+.nameOutlined:hover {
+  -webkit-text-stroke-color: var(--accent);
+}
+
+/* Subtitle */
+.subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(20px, 3vw, 34px);
+  color: var(--accent2);
+  margin: 16px 0 24px;
+  animation: fadeUp 0.9s ease both 0.4s;
+}
+.subtitle em { font-style: normal; color: var(--accent); }
+
+/* Desc */
+.desc {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--muted);
+  max-width: 500px;
+  margin-bottom: 40px;
+  animation: fadeUp 0.9s ease both 0.55s;
+}
+
+/* CTAs */
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 40px;
+  animation: fadeUp 0.9s ease both 0.7s;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 30px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btnPrimary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px var(--accent-glow);
+}
+.btnPrimary span { transition: transform 0.2s; }
+.btnPrimary:hover span { transform: translateX(4px); }
+
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 30px;
+  border: 1px solid var(--border-light);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.btnSecondary:hover {
+  border-color: var(--accent2);
+  color: var(--accent2);
+  background: var(--accent2-dim);
+}
+
+/* Tech pills */
+.techRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  animation: fadeUp 0.9s ease both 0.85s;
+}
+.techPill {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  transition: all 0.2s;
+}
+.techPill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+/* Stats */
+.stats {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  animation: fadeIn 1s ease both 1.1s;
+  z-index: 2;
+}
+.stat {
+  text-align: right;
+  padding-right: 20px;
+  border-right: 2px solid var(--border);
+  transition: border-color 0.2s;
+}
+.stat:hover { border-color: var(--accent); }
+
+.statNum {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+.statNum span { color: var(--accent); font-size: 24px; }
+.statLabel {
+  font-size: 9.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* Scroll indicator */
+.scrollIndicator {
+  position: absolute;
+  bottom: 36px;
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 9.5px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--muted2);
+  animation: fadeIn 1s ease both 1.4s;
+  z-index: 2;
+}
+.scrollLine {
+  width: 32px; height: 1px;
+  background: var(--muted2);
+  animation: slideRight 1s ease both 1.6s;
+  transform-origin: left;
+}
+
+@media (max-width: 1100px) {
+  .stats { display: none; }
+  .ring1, .ring2 { display: none; }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 110px 24px 80px;
+    align-items: flex-start;
+    padding-top: 100px;
+  }
+  .scrollIndicator { display: none; }
+  .name { letter-spacing: -2px; }
+}
